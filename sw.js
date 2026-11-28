@@ -1,8 +1,6 @@
 /* Nova Library service worker — cache-first static assets, NETWORK-FIRST library data (the cache is only an offline/slow-network fallback). */
-/* VERSION v5.0 — one coordinated website release (WR1 search-bar visibility + WR2 chat-focus guard +
-   WR3 combos/required data). Both pages changed together and sw.js treats combos.json and
-   required.json as network-first data like the packs files. */
-const VERSION = 'v5.0';
+/* VERSION v5.1 — homepage category navigation now includes Combos and NOVA Packmakers. */
+const VERSION = 'v5.1';
 const STATIC_CACHE = `nova-static-${VERSION}`;
 const DATA_CACHE = `nova-data-${VERSION}`;
 const IMAGE_CACHE = `nova-images-${VERSION}`;
