@@ -599,14 +599,6 @@
     </div>
   </section>
 
-  <!-- Combos (WR3): public display of saved multi-pack combos. Loads combos.json
-       through the existing cache helper; a 404, an invalid file or an unsupported
-       schema hides only this section and never affects the library. -->
-  <section id="combosSection" aria-label="NOVA combos" hidden>
-    <h2 style="font-size:1.05rem; font-weight:800; margin:4px 8px 10px;">🧩 NOVA Combos</h2>
-    <div id="combosList"></div>
-  </section>
-
   <div class="search-container">
     <div class="search-input-wrapper">
       <i class="fa-solid fa-magnifying-glass"></i>
@@ -645,8 +637,17 @@
   <span class="section-label">Browse</span>
   <span class="filter-row-label">Category</span>
   <div class="scroll-bar" id="categoryBar" role="group" aria-label="Filter by category"></div>
-  <span class="filter-row-label">Secondary Tag</span>
-  <div class="scroll-bar" id="tagBar" role="group" aria-label="Filter by secondary tag"></div>
+  <div id="tagFilterGroup">
+    <span class="filter-row-label">Secondary Tag</span>
+    <div class="scroll-bar" id="tagBar" role="group" aria-label="Filter by secondary tag"></div>
+  </div>
+
+  <!-- Combos share the category navigation and search, like the NOVA homepage prototype. -->
+  <section id="combosSection" aria-label="NOVA combos" hidden>
+    <h2 style="font-size:1.05rem; font-weight:800; margin:4px 8px 10px;">NOVA Combos</h2>
+    <div id="combosCount" class="results-count" aria-live="polite"></div>
+    <div id="combosList"></div>
+  </section>
 </div>
 
 <main>
@@ -1425,7 +1426,8 @@ const cardObserver = new IntersectionObserver((entries) => {
 
 const CATEGORIES = [
   { val: '', label: 'All' },
-  { val: '__featured__', label: 'Nova\'s Packmakers' },
+  { val: '__combos__', label: 'Combos' },
+  { val: '__featured__', label: 'NOVA Packmakers' },
   // NOVA_CATEGORIES:BEGIN
     // GENERATED from shared/categories.json (rev 1, sha256 77dc8ad2bbf64b23…). DO NOT EDIT BY HAND — regenerate with: node scripts/generate_categories.js
     { val: 'PvP', label: 'PvP' },
@@ -1608,7 +1610,7 @@ window.handleImgErr = function(img) {
 // horizontal scroll position (the old code rebuilt the row's innerHTML on every click).
 function renderCategories() {
   const sc = document.getElementById('statCats');
-  if (sc) sc.textContent = CATEGORIES.filter(c => c.val && c.val !== '__featured__').length;
+  if (sc) sc.textContent = CATEGORIES.filter(c => c.val && c.val !== '__featured__' && c.val !== '__combos__').length;
   const bar = document.getElementById('categoryBar');
   if (!bar) return;
   if (!bar.dataset.built) {
@@ -1626,7 +1628,11 @@ function renderCategories() {
     b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 }
-function selectCat(val) { currentCat = val; renderCategories(); applyFilters(); }
+function selectCat(val) {
+  currentCat = val;
+  if (val === '__combos__' || val === '__featured__') currentTag = '';
+  renderCategories(); renderTagBar(); applyFilters();
+}
 
 let tagBarItems = [], tagBarSig = '';
 function tagRowItems() {
@@ -1664,6 +1670,7 @@ function selectTag(val) { currentTag = val; renderTagBar(); applyFilters(); }
 
 function clearBrowseFilters() { currentCat = ''; currentTag = ''; renderCategories(); renderTagBar(); applyFilters(); }
 function showEmptyResults() {
+  if (currentCat === '__combos__') return;
   const host = document.getElementById(currentView === 'grid' ? 'grid' : 'imageGrid');
   if (!host) return;
   const narrowed = currentCat || currentTag || document.getElementById('q').value.trim();
@@ -2085,9 +2092,8 @@ async function loadCombos() {
 }
 function hideCombosSection(why) {
   combosData = null;
-  const sec = document.getElementById('combosSection');
-  if (sec) sec.hidden = true;
-  if (why) console.info('[combos] section hidden:', why);
+  if (why) console.info('[combos] data unavailable:', why);
+  renderCombosSection();
 }
 
 async function loadRequired() {
@@ -2105,17 +2111,48 @@ async function loadRequired() {
 function renderCombosSection() {
   const sec = document.getElementById('combosSection');
   const list = document.getElementById('combosList');
-  if (!sec || !list || !combosData || !combosData.combos.length) { if (sec) sec.hidden = true; return; }
-  sec.hidden = false;
+  const count = document.getElementById('combosCount');
+  if (!sec || !list) return;
+  const active = currentCat === '__combos__';
+  sec.hidden = !active;
+  const tagGroup = document.getElementById('tagFilterGroup');
+  if (tagGroup) tagGroup.hidden = active;
+  const packMain = document.querySelector('main');
+  if (packMain) packMain.hidden = active;
+  if (!active) return;
+
+  if (!combosData) {
+    if (count) count.textContent = 'Combos are currently unavailable.';
+    list.innerHTML = '<div class="no-results"><p>Combo data could not be loaded. Please try again later.</p></div>';
+    return;
+  }
+
+  const tokens = normalizeSearchText(document.getElementById('q')?.value || '').split(/\s+/).filter(Boolean);
+  const matches = combosData.combos.map((combo, index) => ({ combo, index })).filter(({ combo }) => {
+    const items = Array.isArray(combo.items) ? combo.items : [];
+    const search = normalizeSearchText([
+      combo.title, combo.creator, combo.video_link,
+      ...items.flatMap(item => [item.pack_name, item.pack_credits, item.pack_id,
+        ...(item.required || []), ...(item.recommended || []), ...(item.optional || [])])
+    ].join(' '));
+    return tokens.every(token => search.includes(token));
+  });
+  if (count) count.textContent = `${matches.length} ${matches.length === 1 ? 'combo' : 'combos'}`;
   list.innerHTML = '';
-  combosData.combos.forEach((c, i) => {
+  if (!matches.length) {
+    list.innerHTML = `<div class="no-results"><p>${combosData.combos.length ? 'No combos match your search.' : 'No combos have been published yet.'}</p>${tokens.length ? '<button type="button" class="cat-pill" data-clear-combo-search>Clear search</button>' : ''}</div>`;
+    const clear = list.querySelector('[data-clear-combo-search]');
+    if (clear) clear.addEventListener('click', () => { document.getElementById('q').value = ''; applyFilters(); });
+    return;
+  }
+  matches.forEach(({ combo: c, index: i }) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'combo-card';
     card.dataset.comboIndex = String(i);
     card.setAttribute('aria-expanded', openComboPanels.has(i) ? 'true' : 'false');
     card.innerHTML = `<div class="combo-title">${esc(c.title || 'Unnamed combo')}</div>
-      <div class="combo-meta">Showcased by ${esc(c.creator || 'Unknown')} · ${c.items ? c.items.length : 0} pack(s)</div>`;
+      <div class="combo-meta">Showcased by ${esc(c.creator || 'Unknown')} · ${Array.isArray(c.items) ? c.items.length : 0} pack(s)</div>`;
     card.addEventListener('click', () => toggleComboPanel(i));
     list.appendChild(card);
     const panel = document.createElement('div');
@@ -2123,6 +2160,7 @@ function renderCombosSection() {
     panel.dataset.comboPanel = String(i);
     panel.hidden = !openComboPanels.has(i);
     list.appendChild(panel);
+    if (openComboPanels.has(i)) renderComboPanel(i);
   });
 }
 
@@ -2277,12 +2315,18 @@ window.addEventListener('scroll', () => {
 
 function applyFilters(resetPage = true) {
   renderTagBar(); renderFeaturedVideos();
+  const comboMode = currentCat === '__combos__';
+  const tagGroup = document.getElementById('tagFilterGroup');
+  if (tagGroup) tagGroup.hidden = comboMode;
+  const packMain = document.querySelector('main');
+  if (packMain) packMain.hidden = comboMode;
   const rawQ = document.getElementById('q').value.trim();
   const q = normalizeSearchText(rawQ);
   const tokens = q.split(/\s+/).filter(Boolean);
   const srt = document.getElementById('sortFilter').value;
   const featuredOnly = currentCat === '__featured__';
-  const cat = featuredOnly ? '' : normalizeSearchText(currentCat);
+  const comboOnly = currentCat === '__combos__';
+  const cat = (featuredOnly || comboOnly) ? '' : normalizeSearchText(currentCat);
   const tag = normalizeSearchText(currentTag);
 
   filtered = allPacks.map(p => ({ p, search: packSearchText(p) })).filter(({p,search}) => {
@@ -2333,7 +2377,8 @@ function applyFilters(resetPage = true) {
   document.getElementById('rCount').textContent = filtered.length;
   document.getElementById('pag').style.display = (infiniteMode || totalPages <= 1) ? 'none' : 'flex';
   renderCurrentPage();
-  if (!filtered.length && allPacks.length) showEmptyResults();
+  renderCombosSection();
+  if (!comboMode && !filtered.length && allPacks.length) showEmptyResults();
 }
 function renderCurrentPage() {
   if (infiniteMode) {
