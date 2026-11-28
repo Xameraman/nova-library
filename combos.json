@@ -1,44 +1,4 @@
 {
   "schema": 1,
-  "combos": [
-    {
-      "id": "1",
-      "title": "Nova First Combo (Beta)",
-      "creator": "Xameraman5022",
-      "creator_link": "",
-      "video_link": "",
-      "note": "",
-      "status": "published",
-      "items": [
-        {
-          "pack_id": "273",
-          "pack_name": "TR's 5D Skins Pack",
-          "pack_credits": "trotamundos872",
-          "pack_link": "https://mcpedl.com/trs-5d-skins-pack/",
-          "required": [],
-          "recommended": [],
-          "optional": [],
-          "previews": []
-        },
-        {
-          "pack_id": "249",
-          "pack_name": "Sample-4D-Skin-Pack-",
-          "pack_credits": "MCAdd Minecraft",
-          "pack_link": "https://mcpedl.com/sample-4d-skin-pack/",
-          "required": [],
-          "recommended": [],
-          "optional": [],
-          "previews": []
-        }
-      ],
-      "version": 1,
-      "created": "2026-11-28",
-      "updated": "2026-11-28",
-      "announcement": {
-        "state": "posted",
-        "attempt": "att-mwzy40d8",
-        "message_id": "1576101402806329426"
-      }
-    }
-  ]
+  "combos": []
 }
