@@ -1,4 +1,44 @@
 {
   "schema": 1,
-  "combos": []
+  "combos": [
+    {
+      "id": "2",
+      "title": "Hello",
+      "creator": "Xameradude",
+      "creator_link": "",
+      "video_link": "",
+      "note": "",
+      "status": "published",
+      "items": [
+        {
+          "pack_id": "5",
+          "pack_name": "Hotbar Slot Button",
+          "pack_credits": "Itzriyo157",
+          "pack_link": "https://mcpedl.com/hotbar-slot-button/",
+          "required": [],
+          "recommended": [],
+          "optional": [],
+          "previews": []
+        },
+        {
+          "pack_id": "7",
+          "pack_name": "Akatsuki cloud",
+          "pack_credits": "LunaticOwner",
+          "pack_link": "https://mcpedl.com/akatsuki-cloud/",
+          "required": [],
+          "recommended": [],
+          "optional": [],
+          "previews": []
+        }
+      ],
+      "version": 1,
+      "created": "2026-11-29",
+      "updated": "2026-11-29",
+      "announcement": {
+        "state": "posted",
+        "attempt": "att-mx13n6jk",
+        "message_id": "1576393993233629226"
+      }
+    }
+  ]
 }
