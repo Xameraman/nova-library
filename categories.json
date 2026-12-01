@@ -1,0 +1,93 @@
+{
+ "note": "Single list of NOVA types and categories. bot/categories.json and website/categories.json must be identical (tests/parity.test.js checks this). Stored value for the GUI category is 'GUI & UI'.",
+ "others": "Others",
+ "types": [
+  "Texture Pack",
+  "Addon",
+  "World",
+  "Skins",
+  "Scripts"
+ ],
+ "categories": [
+  {
+   "value": "PvP",
+   "label": "PvP"
+  },
+  {
+   "value": "Utility",
+   "label": "Utility"
+  },
+  {
+   "value": "Furniture",
+   "label": "Furniture"
+  },
+  {
+   "value": "Horror",
+   "label": "Horror"
+  },
+  {
+   "value": "Anime",
+   "label": "Anime"
+  },
+  {
+   "value": "Shader",
+   "label": "Shader"
+  },
+  {
+   "value": "Structure",
+   "label": "Structure"
+  },
+  {
+   "value": "Weapon",
+   "label": "Weapon"
+  },
+  {
+   "value": "Bosses",
+   "label": "Bosses"
+  },
+  {
+   "value": "Vehicle",
+   "label": "Vehicle"
+  },
+  {
+   "value": "Visual",
+   "label": "Visual"
+  },
+  {
+   "value": "Survival",
+   "label": "Survival"
+  },
+  {
+   "value": "Client",
+   "label": "Client"
+  },
+  {
+   "value": "GUI & UI",
+   "label": "Gui & Ui"
+  },
+  {
+   "value": "Adventure",
+   "label": "Adventure"
+  },
+  {
+   "value": "Minigame",
+   "label": "Minigame"
+  },
+  {
+   "value": "Food",
+   "label": "Food"
+  },
+  {
+   "value": "Environment",
+   "label": "Environment"
+  },
+  {
+   "value": "Animation",
+   "label": "Animation"
+  },
+  {
+   "value": "Fps Booster",
+   "label": "Fps Booster"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA Library — Nexus Of Verified Assets</title>
+<meta name="description" content="NOVA is a library of verified Minecraft Bedrock add-ons, texture packs, worlds, skins and scripts.">
+<meta name="theme-color" content="#090B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='11' height='11' fill='%2306B6D4'/%3E%3Crect x='13' width='11' height='11' fill='%230E7490'/%3E%3Crect y='13' width='11' height='11' fill='%230E7490'/%3E%3Crect x='13' y='13' width='11' height='11' fill='%23F59E0B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to packs</a>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="NOVA Library home">
+      <span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><b>NOVA</b><span>LIBRARY</span></span>
+    </a>
+    <label class="search">
+      <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+      <input id="q" type="search" placeholder="Search packs, creators, categories" autocomplete="off" aria-label="Search the library">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <nav class="nav" aria-label="Main">
+      <a href="/guides">Guides</a>
+      <a class="hide-sm" href="https://discord.gg/Zc5pPEZYpe" target="_blank" rel="noopener noreferrer">Discord</a>
+      <button class="btn-ghost" id="favBtn" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg><span>Favorites</span></button>
+    </nav>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden>Showing a saved copy — the live library could not be reached just now.</div>
+<div class="stats"><div class="wrap" id="stats" aria-live="polite"></div></div>
+
+<main>
+  <section class="wrap filters" id="filters" aria-label="Filters">
+    <div class="row"><div class="lab">BROWSE</div><div class="chips" id="browse"></div></div>
+    <div class="row" id="typeRow"><div class="lab">TYPE</div><div class="chips" id="types"></div>
+      <div class="sort"><label for="sort">Sort</label>
+        <select id="sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="views">Most viewed</option><option value="az">A – Z</option></select>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="stateBox"></div>
+  <div class="wrap" id="libraryView">
+    <div class="grid" id="grid"></div>
+    <div id="more" style="text-align:center;padding-bottom:40px" hidden><button class="btn-ghost" id="moreBtn" type="button">Show more</button></div>
+  </div>
+  <div class="wrap" id="combosView" hidden>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="panel" id="cpanel" hidden></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NOVA — Nexus Of Verified Assets · Minecraft Bedrock resource library</span>
+    <span><a href="/guides">Guides</a> · <a href="https://discord.gg/Zc5pPEZYpe" target="_blank" rel="noopener noreferrer">Discord</a></span>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pack details"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Ask NOVA assistant. Ids and classes are used by chat.js; do not rename them. -->
+<button id="nova-widget-btn" type="button" aria-label="Chat with the NOVA assistant">
+  <span class="live" aria-hidden="true"></span>
+  <svg class="i" aria-hidden="true"><use href="#spark"/></svg>
+  <span class="lbl-ask">Ask NOVA</span><span class="lbl-close">Close chat</span>
+</button>
+<div id="nova-widget-panel" role="dialog" aria-label="NOVA assistant">
+  <div id="nova-panel-header">
+    <div id="nova-avatar"><img src="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png" alt="NOVA"></div>
+    <div>
+      <div id="nova-panel-title">NOVA Assistant</div>
+      <div id="nova-panel-sub">Nexus Of Verified Assets</div>
+    </div>
+    <button id="nova-close-chat" type="button" aria-label="Close chat">✕</button>
+    <div id="nova-online-dot"></div>
+  </div>
+  <div id="nova-messages">
+    <div class="nova-msg bot">
+      Hi there! I'm <strong>NOVA Assistant</strong>, your helper for everything Minecraft Pocket Edition (MCPE) — add-ons, texture packs, skins, worlds, setup help and troubleshooting.<br>
+      <em>To find packs, use the search on this website or our Discord search channels. Chats are private; for anything that needs a human, join our Discord.</em>
+    </div>
+  </div>
+  <div id="nova-captcha-wrap" style="display:none;">
+    <div id="nova-turnstile" style="max-width:300px;margin:0 auto;"></div>
+    <div style="font-size:11px;color:var(--dim);text-align:center;margin-top:6px;">Verify you're human to start chatting</div>
+  </div>
+  <div id="nova-input-row">
+    <textarea id="nova-input" placeholder="Ask me anything..." rows="1"></textarea>
+    <button id="nova-send" type="button" aria-label="Send">➤</button>
+  </div>
+  <div id="nova-footer-note">NOVA Assistance</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<script src="/app.js"></script>
+<script src="/chat.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoaded" async defer></script>
+</body>
+</html>
