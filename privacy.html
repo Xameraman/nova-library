@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — NOVA Library</title>
+<meta name="description" content="What data the NOVA website, bot and AI assistant collect, who handles it, and how to request deletion.">
+<meta name="theme-color" content="#090B0F">
+<meta property="og:site_name" content="NOVA Library"><meta property="og:type" content="website"><meta property="og:title" content="Privacy Policy — NOVA Library"><meta property="og:description" content="What data the NOVA website, bot and AI assistant collect, who handles it, and how to request deletion.">
+<meta property="og:image" content="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png"><meta name="twitter:card" content="summary">
+<link rel="icon" href="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="NOVA Library home">
+      <img class="logo-img" src="https://i.ibb.co/cK60Sp0h/b41e6534d3e9.png" alt="" width="36" height="36">
+      <span><b>NOVA</b><span>LIBRARY</span></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="/">Library</a><a href="/guides">Guides</a><a href="/help">Help</a><a href="/#discord">Discord</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Privacy Policy</h1>
+<p class="lead">Effective: <span class="todo">[EFFECTIVE DATE — set when published]</span>. Operated by <span class="todo">[OPERATOR NAME — owner to fill in]</span>. This explains what the NOVA website, Discord bot and AI assistant actually collect, who handles it, and how to ask for deletion.</p>
+<div class="callout"><b>Draft for owner review.</b> It describes the system as built. Highlighted placeholders need the operator's input. It makes no claim of compliance with any specific law (such as GDPR or CCPA); that review is the operator's decision.</div>
+
+<h2>1. What we collect</h2>
+<div class="tablewrap"><table>
+<tr><th>Where</th><th>What</th><th>Why</th></tr>
+<tr><td>Browsing the library</td><td>Nothing is stored about you by NOVA. Your browser keeps a few items locally on your device: favorites, which packs you already viewed (so a view counts once), a random report token, and a saved copy of the library.</td><td>Favorites, one-view-per-person counting, rate limiting of reports, and showing the library if the server is slow.</td></tr>
+<tr><td>Pack views</td><td>The pack number is sent to NOVA's server to add 1 to its view count. Your IP address is used only in memory for flood protection and is not stored by NOVA's code.</td><td>"Views" counter.</td></tr>
+<tr><td>Reports from the website</td><td>Category, your description, any links you add, the pack, the time, and two one-way scrambled codes (derived from your IP address and your browser's random token) that cannot be turned back into either. Staff later add a status, a note and the reviewer's name.</td><td>Review by staff and limiting repeated reports.</td></tr>
+<tr><td>Reports and submissions in Discord</td><td>Your Discord user ID and username, what you typed, and any picture or link you attach.</td><td>Staff review and attribution.</td></tr>
+<tr><td>Shared packs</td><td>The NOVA member's Discord username is stored as the "Shared on NOVA by" credit.</td><td>Credit and accountability.</td></tr>
+<tr><td>Link check button</td><td>Your IP address is used in memory for rate limiting; the NOVA server then contacts the pack's download site (not you).</td><td>Availability hint.</td></tr>
+<tr><td>Staff actions</td><td>An audit trail of changes: the staff member's Discord username and ID, what changed, which item, when, and whether it worked. Read-only commands are not logged.</td><td>Accountability and recovery.</td></tr>
+<tr><td>Blacklist</td><td>Discord user IDs of people restricted from submitting or reporting, with a reason.</td><td>Abuse prevention.</td></tr>
+<tr><td>NOVA Assistant (chat)</td><td>The messages you type are sent to NOVA's AI backend and on to the AI model providers it uses to write a reply. Before chatting you are checked by Cloudflare Turnstile. <span class="todo">[OWNER TO CONFIRM: whether the backend or its host keeps chat text, and for how long]</span></td><td>Answering your question.</td></tr>
+</table></div>
+
+<h2>2. Who else handles data</h2>
+<ul>
+<li><b>Vercel</b> hosts the website and its small server functions (and sees ordinary request data such as IP addresses in its own logs).</li>
+<li><b>Google</b> (Google Sheets and Apps Script) stores the library, combos, reports, blacklist, audit trail and backup copies. Backups are copies of the same data in the operator's Google account.</li>
+<li><b>Discord</b> runs the community and the bot; the Discord widget on the site is loaded from Discord, which receives your IP address and may set its own cookies.</li>
+<li><b>Cloudflare Turnstile</b> (verification before chat), <b>Hugging Face</b> (hosts the AI backend) and the <b>AI model providers</b> the backend calls (<span class="todo">[OWNER TO CONFIRM: current providers]</span>).</li>
+<li><b>Google Fonts</b> (fonts load from Google) and <b>YouTube</b> (videos play from youtube-nocookie.com only when you press play).</li>
+<li><b>Image and download hosts</b> (for example ImgBB, MCPEDL, CurseForge, Modrinth, MediaFire, MEGA). Pictures on NOVA load from the host the creator or staff chose; those hosts see your IP address. Download sites have their own privacy policies.</li>
+</ul>
+
+<h2>3. Cookies</h2>
+<p>NOVA's own pages set no cookies; they use your browser's local storage (section 1). Third parties listed above (Discord widget, Cloudflare Turnstile, YouTube when played) may set their own cookies.</p>
+
+<h2>4. How we use it</h2>
+<p>To run the library, review submissions and reports, prevent abuse, keep an accountable record of staff changes, recover from mistakes, and answer questions. We do not sell personal data and do not use it for advertising.</p>
+
+<h2>5. Protection</h2>
+<p>The database is only reachable through NOVA's server functions and bot with a secret key; the website never sees that key. Reports store scrambled codes instead of IP addresses. No system is perfectly secure.</p>
+
+<h2>6. How long we keep it</h2>
+<p>Reports, audit entries and blacklist entries are kept <span class="todo">[RETENTION PERIOD — owner to decide, e.g. 12 months after closing]</span>. Pack data is kept while the pack is listed; removed packs are noted in a "Removed" record with the reason. Weekly backups are kept for about <span class="todo">[BACKUP RETENTION — currently the newest 8 backups]</span>.</p>
+
+<h2>7. Your choices and deletion requests</h2>
+<p>You can clear the data your browser keeps by clearing this site's storage. To ask what we hold about you or to ask us to delete it (for example a report you sent, or your Discord username shown as a sharer), contact us below with your Discord username or the report details. <span class="todo">[GOVERNING LAW / JURISDICTION — owner to decide]</span></p>
+
+<h2>8. Children</h2>
+<p>NOVA is a Minecraft community and many players are young. Discord requires users to be at least the minimum age set by Discord. We do not knowingly collect more than the above from anyone. <span class="todo">[OWNER TO DECIDE: any age statement]</span></p>
+
+<h2>9. Contact</h2>
+<p>Operator: <span class="todo">[OPERATOR NAME — owner to fill in]</span> · Email: <span class="todo">[CONTACT EMAIL — owner to fill in]</span> · Or ask staff in the NOVA Discord server. See also the <a href="/terms">Terms of Service</a>.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>NOVA — Nexus Of Verified Assets · Minecraft Bedrock resource library<br><small>NOVA is a community index. Packs belong to their creators; downloads happen on the creators' chosen sites.</small></span>
+    <nav class="fnav" aria-label="Footer"><a href="/">Library</a><a href="/guides">Guides</a><a href="/help">Help Center</a><a href="/help#submit">Submission guidelines</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#discord">Discord</a></nav>
+  </div>
+</footer>
+</body>
+</html>
